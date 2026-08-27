@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/work_package.schema.json",
+  "title": "Research OS work package",
+  "description": "Machine-readable engineering scheduling unit. It is authoritative only for the engineering lane; it never copies or overrides Obsidian scientific state.",
+  "type": "object",
+  "required": [
+    "package_id",
+    "project_id",
+    "source",
+    "objective",
+    "lane",
+    "tier",
+    "scope",
+    "actions",
+    "destructive",
+    "allow_git_commit",
+    "allow_network",
+    "allow_external_paths",
+    "gates",
+    "acceptance_criteria",
+    "status",
+    "authorization",
+    "owner",
+    "lease_id",
+    "lease_expires_at",
+    "last_writer",
+    "base_commit",
+    "attempt",
+    "history",
+    "changed_files",
+    "verification",
+    "handoff_ref"
+  ],
+  "properties": {
+    "package_id": {
+      "type": "string",
+      "pattern": "^WP-[0-9]{8}-[0-9]{3}$",
+      "description": "Example: WP-20260815-001"
+    },
+    "project_id": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["inbox_capture", "decision", "current_state", "analysis_run", "maintenance", "user_instruction"]
+        },
+        "ref": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "objective": {"type": "string", "minLength": 1},
+    "lane": {
+      "type": "string",
+      "enum": ["architecture", "engineering", "storage", "scientific", "provenance", "review"]
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["green", "amber", "red"]
+    },
+    "scope": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["create", "read", "validate", "update", "delete", "move", "overwrite", "restore"]
+      }
+    },
+    "destructive": {"type": "boolean"},
+    "allow_git_commit": {"type": "boolean"},
+    "allow_network": {"type": "boolean"},
+    "allow_external_paths": {"type": "boolean"},
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision_pointer", "requires"],
+        "properties": {
+          "decision_pointer": {"type": "string", "minLength": 1},
+          "requires": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "approved",
+        "planned",
+        "dry_run",
+        "verified",
+        "applied",
+        "handed_off",
+        "pm_review",
+        "closed",
+        "blocked",
+        "failed",
+        "cancelled",
+        "superseded",
+        "needs_user_input",
+        "stale",
+        "retry_pending",
+        "rejected"
+      ]
+    },
+    "blocked_reason": {"type": "string"},
+    "authorization": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision_pointer", "chosen_option", "approved_at", "tier"],
+        "properties": {
+          "decision_pointer": {"type": "string", "minLength": 1},
+          "chosen_option": {"type": "string", "minLength": 1},
+          "approved_at": {"type": "string"},
+          "tier": {"type": "string", "enum": ["green", "amber", "red"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "owner": {"type": ["string", "null"], "enum": ["codex", "luna", "human", null]},
+    "lease_id": {"type": ["string", "null"]},
+    "lease_expires_at": {"type": ["string", "null"]},
+    "last_writer": {"type": ["string", "null"]},
+    "base_commit": {"type": ["string", "null"]},
+    "attempt": {"type": "integer", "minimum": 1},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "from", "to", "by", "reason"],
+        "properties": {
+          "at": {"type": "string"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "by": {"type": "string"},
+          "reason": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "handoff_ref": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true,
+  "if": {
+    "properties": {"status": {"const": "blocked"}},
+    "required": ["status"]
+  },
+  "then": {
+    "required": ["blocked_reason"]
+  }
+}

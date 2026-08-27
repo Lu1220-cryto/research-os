@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/codex_agy_result.schema.json",
+  "title": "Codex agy worker result",
+  "type": "object",
+  "required": ["status", "summary", "findings", "evidence", "limitations", "recommended_next_action", "changes_claimed", "verification_claimed"],
+  "properties": {
+    "status": {"type": "string", "enum": ["completed", "partial", "blocked"]},
+    "summary": {"type": "string"},
+    "findings": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "recommended_next_action": {"type": "string"},
+    "changes_claimed": {"type": "array", "items": {"type": "string"}},
+    "verification_claimed": {"type": "array", "items": {"type": "string"}},
+    "toolAction": {"type": "string", "description": "Optional Antigravity UI metadata; not evidence."},
+    "toolSummary": {"type": "string", "description": "Optional Antigravity UI metadata; not evidence."}
+  },
+  "additionalProperties": false
+}

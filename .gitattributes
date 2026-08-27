@@ -1,0 +1,11 @@
+# Mark governed source/config formats as text for stable diffs.
+# No eol= rule is used, so this does not force a worktree-wide rewrite.
+*.md text
+*.yaml text
+*.yml text
+*.json text
+*.ps1 text
+*.py text
+*.go text
+*.gitattributes text
+*.gitignore text

@@ -1,0 +1,44 @@
+schema_version: "0.1"
+project_id: "DEMO_PROJECT"
+name: "Synthetic multi-omics demonstration"
+alias: "Public demo"
+status: "active"
+routing_stage_snapshot: "adapter_ready"
+routing_state_authoritative: false
+
+authority:
+  obsidian:
+    vault_root: "vault-template"
+    project_home: "vault-template/02_Projects/DEMO_PROJECT_Current_State.md"
+    project_hub: null
+    legacy_entry: null
+    question_hub: null
+    decision_record: "vault-template/02_Projects/DEMO_PROJECT_Decision.md"
+    analysis_runs: "vault-template/04_Analysis_Runs"
+    findings: "vault-template/05_Findings"
+    workflow: null
+  code:
+    git_repo: "."
+    git_status: "public_reference"
+    existing_script_root: "scripts"
+    project_adapter_root: "examples/DEMO_PROJECT"
+
+storage:
+  artifacts:
+    local_sync_root: null
+    project_local_path: null
+    remote_path: null
+    status: "not_configured"
+    layout_proposal: "templates/nas_artifact_layout_multiomics.md"
+  communication:
+    local_sync_root: null
+    project_local_path: null
+    remote_path: null
+    status: "not_configured"
+
+research_os:
+  control_plane: "."
+  default_execution: "PLAN -> DRY RUN -> VERIFY -> APPLY"
+  p0_apply_enabled: false
+  raw_data_path: null
+  dynamic_state_source: "Resolve scientific state from the registered user-owned canonical state at runtime."

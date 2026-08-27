@@ -1,0 +1,35 @@
+{
+  "package_id": "WP-20260815-906",
+  "project_id": "RESEARCH_OS",
+  "source": {
+    "kind": "user_instruction",
+    "ref": "C:/ResearchVault/research_os/ARCHITECTURE_V2_PROPOSAL.md"
+  },
+  "objective": "Scope safety: research_os-only create stays green",
+  "lane": "engineering",
+  "tier": "green",
+  "scope": [
+    "C:/ResearchVault/research_os/queue"
+  ],
+  "actions": [
+    "create"
+  ],
+  "destructive": false,
+  "allow_git_commit": false,
+  "allow_network": false,
+  "allow_external_paths": false,
+  "gates": [],
+  "acceptance_criteria": [],
+  "status": "proposed",
+  "authorization": [],
+  "owner": null,
+  "lease_id": null,
+  "lease_expires_at": null,
+  "last_writer": null,
+  "base_commit": null,
+  "attempt": 1,
+  "history": [],
+  "changed_files": [],
+  "verification": {},
+  "handoff_ref": null
+}

@@ -1,0 +1,3 @@
+asset_id,project_id,filename,artifact_type,authoritative_path,sync_copy_path,remote_path,expected_bytes,sha256,review_state,notes
+demo_figure_001,DEMO_PROJECT,figure_001.png,file,C:\ResearchVault\04_Analysis_Runs\DemoRun\figure_001.png,C:\ResearchSync\DemoProject\figure_001.png,/reviewed-assets/DemoProject/figure_001.png,1024,,ai-draft,synthetic example only
+demo_table_001,DEMO_PROJECT,summary_001.tsv,file,C:\ResearchVault\04_Analysis_Runs\DemoRun\summary_001.tsv,C:\ResearchSync\DemoProject\summary_001.tsv,/reviewed-assets/DemoProject/summary_001.tsv,512,,ai-draft,synthetic example only

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/claim_evidence.schema.json",
+  "title": "Research OS claim-evidence matrix",
+  "description": "Machine-readable sidecar for a claim-evidence synthesis. It does not create or replace Obsidian findings; it forces each claim to carry evidence level, limitations and cannot-claim boundaries.",
+  "type": "object",
+  "required": ["project_id", "created_at", "claims", "review_state"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "analysis_run_id": {"type": "string"},
+    "review_state": {
+      "type": "string",
+      "enum": ["ai-draft", "ai-reviewed", "human-reviewed", "pending-review", "not-applicable"]
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "statement", "evidence_level", "evidence", "limitations", "cannot_claim"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "statement": {"type": "string", "minLength": 1},
+          "claim_status": {
+            "type": "string",
+            "enum": ["candidate", "pending-human-review", "reviewed", "rejected"]
+          },
+          "evidence_level": {
+            "type": "string",
+            "description": "Use the evidence level assigned in the canonical Obsidian record; do not upgrade it here."
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["source", "role"],
+              "properties": {
+                "source": {"type": "string"},
+                "role": {"type": "string"},
+                "notes": {"type": "string"}
+              },
+              "additionalProperties": true
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "cannot_claim": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "additionalProperties": true
+}

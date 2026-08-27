@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex-Antigravity Collaboration"
+  short_description: "Delegate bounded review, ideas, and isolated work to agy"
+  default_prompt: "Use $codex-agy-collaboration to ask Antigravity for an independent review, then evaluate its evidence and return the synthesis."

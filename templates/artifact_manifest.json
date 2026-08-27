@@ -1,0 +1,18 @@
+{
+  "template_role": "artifact-verification-sidecar",
+  "authoritative_system": "Research OS artifact verification",
+  "manifest_version": "0.1",
+  "project_id": "DEMO_PROJECT",
+  "artifact_set": "RUN-YYYYMMDD-001",
+  "base_path": "C:/ResearchSync/DemoProject",
+  "artifacts": [
+    {
+      "path": "00_PROJECT/README.md",
+      "kind": "file",
+      "required": true,
+      "size_bytes": null,
+      "sha256": null,
+      "notes": "Hash is intentionally optional."
+    }
+  ]
+}

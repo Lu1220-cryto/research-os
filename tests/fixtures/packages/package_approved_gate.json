@@ -1,0 +1,56 @@
+{
+  "package_id": "WP-20260815-901",
+  "project_id": "RESEARCH_OS",
+  "source": {
+    "kind": "user_instruction",
+    "ref": "C:/ResearchVault/research_os/ARCHITECTURE_V2_PROPOSAL.md"
+  },
+  "objective": "Prove gate_check PASS for a machine-readable execution_gate",
+  "lane": "engineering",
+  "tier": "green",
+  "scope": [
+    "C:/ResearchVault/research_os/tests"
+  ],
+  "actions": [
+    "read",
+    "validate"
+  ],
+  "destructive": false,
+  "allow_git_commit": false,
+  "allow_network": false,
+  "allow_external_paths": false,
+  "gates": [
+    {
+      "decision_pointer": "C:/ResearchVault/research_os/tests/fixtures/decisions/decision_approved_l11.md",
+      "requires": "execution_gate.conditions[qualify].state == met"
+    }
+  ],
+  "acceptance_criteria": [],
+  "status": "approved",
+  "authorization": [
+    {
+      "decision_pointer": "C:/ResearchVault/research_os/tests/fixtures/decisions/decision_approved_l11.md",
+      "chosen_option": "approve-l11-qualification",
+      "approved_at": "2026-08-15T00:00:00+08:00",
+      "tier": "green"
+    }
+  ],
+  "owner": null,
+  "lease_id": null,
+  "lease_expires_at": null,
+  "last_writer": null,
+  "base_commit": null,
+  "attempt": 1,
+  "history": [
+    {
+      "at": "2026-08-15T00:00:00+08:00",
+      "from": "proposed",
+      "to": "approved",
+      "by": "user",
+      "reason": "test fixture"
+    }
+  ],
+  "changed_files": [],
+  "verification": {},
+  "handoff_ref": null
+}

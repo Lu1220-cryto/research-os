@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/provenance_minimal.schema.json",
+  "title": "Research OS minimal provenance record",
+  "description": "Small sidecar contract for a resumable run-to-artifact record. It deliberately does not require hashes.",
+  "type": "object",
+  "required": [
+    "run_id",
+    "project_id",
+    "created_at",
+    "inputs",
+    "outputs",
+    "analysis_script",
+    "parameters",
+    "artifacts",
+    "review_state",
+    "provenance_status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Stable identifier shared by the analysis-run and its sidecar."
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "role": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "role": {"type": "string"},
+          "kind": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "analysis_script": {
+      "type": ["string", "null"]
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind"],
+        "properties": {
+          "path": {"type": "string"},
+          "kind": {"type": "string"},
+          "role": {"type": "string"},
+          "review_state": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "review_state": {
+      "type": "string",
+      "enum": ["ai-draft", "ai-reviewed", "human-reviewed", "pending-review", "not-applicable"]
+    },
+    "provenance_status": {
+      "type": "string",
+      "enum": ["unverified", "partial", "verified", "blocked"]
+    }
+  },
+  "additionalProperties": true
+}

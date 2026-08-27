@@ -1,0 +1,47 @@
+registry_version: "0.1"
+generated: "2026-08-27"
+control_plane: "."
+
+policy:
+  system_phase: "public_reference"
+  default_mode: "bounded-autonomy"
+  no_file_migration: true
+  source_of_truth:
+    scientific_state: "user-owned canonical project state"
+    code_and_parameters: "Git or an explicitly recorded script root"
+    large_artifacts: "user-owned asset storage"
+    ai_chat: "non-authoritative"
+
+projects:
+  - project_id: "DEMO_PROJECT"
+    name: "Synthetic multi-omics demonstration"
+    alias: "Public demo"
+    status: "active"
+    routing_stage_snapshot: "adapter_ready"
+    routing_state_authoritative: false
+    config: "examples/DEMO_PROJECT/project.yaml"
+    obsidian:
+      vault_root: "vault-template"
+      project_home: "vault-template/02_Projects/DEMO_PROJECT_Current_State.md"
+      project_hub: null
+      legacy_entry: null
+      question_hub: null
+      decision_record: "vault-template/02_Projects/DEMO_PROJECT_Decision.md"
+      analysis_runs: "vault-template/04_Analysis_Runs"
+      findings: "vault-template/05_Findings"
+      workflow: null
+    code:
+      git_repo: "."
+      git_status: "public_reference"
+      existing_script_root: "scripts"
+      project_adapter_root: "examples/DEMO_PROJECT"
+    artifacts:
+      local_sync_root: null
+      project_local_path: null
+      remote_path: null
+      status: "not_configured"
+    communication:
+      local_sync_root: null
+      project_local_path: null
+      remote_path: null
+      status: "not_configured"

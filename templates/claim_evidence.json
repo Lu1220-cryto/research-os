@@ -1,0 +1,33 @@
+{
+  "template_role": "claim-evidence-sidecar",
+  "authoritative_system": "Obsidian finding and evidence records",
+  "project_id": "DEMO_PROJECT",
+  "created_at": "YYYY-MM-DDTHH:MM:SS+08:00",
+  "analysis_run_id": "TODO: canonical analysis-run id",
+  "review_state": "ai-draft",
+  "claims": [
+    {
+      "claim_id": "M1",
+      "statement": "TODO: one claim per row, matching the canonical Obsidian finding.",
+      "claim_status": "candidate",
+      "evidence_level": "TODO: evidence level assigned in Obsidian; do not upgrade here",
+      "evidence": [
+        {
+          "source": "TODO: analysis-run / finding / figure link or path",
+          "role": "direct observation",
+          "notes": "How this source supports the claim."
+        }
+      ],
+      "limitations": [
+        "TODO: at least one concrete limitation."
+      ],
+      "cannot_claim": [
+        "TODO: what this evidence does NOT authorize, e.g. causality, identity or mechanism."
+      ]
+    }
+  ],
+  "notes": [
+    "This sidecar is a claim-evidence audit aid, not a second scientific record.",
+    "Keep statement, evidence, limitations and cannot_claim paired for every claim."
+  ]
+}

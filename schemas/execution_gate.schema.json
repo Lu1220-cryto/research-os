@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/execution_gate.schema.json",
+  "title": "Research OS execution gate contract",
+  "description": "Machine-readable gate block stored in an Obsidian Decision frontmatter. gate_check.ps1 treats missing or unresolvable gate syntax as BLOCK: UNSUPPORTED_OR_UNRESOLVED_GATE_SYNTAX; it never infers a pass from natural language.",
+  "type": "object",
+  "required": ["decision_state", "chosen_option", "conditions", "blocked_by"],
+  "properties": {
+    "decision_state": {"type": "string", "minLength": 1},
+    "chosen_option": {"type": "string", "minLength": 1},
+    "conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state", "evidence_ref"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"},
+          "state": {"type": "string", "enum": ["open", "met", "waived"]},
+          "evidence_ref": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "blocked_by": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state", "resolution_ref"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"},
+          "state": {"type": "string", "enum": ["open", "resolved"]},
+          "resolution_ref": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

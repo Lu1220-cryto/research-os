@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/project.schema.json",
+  "title": "Research OS project configuration",
+  "type": "object",
+  "required": ["schema_version", "project_id", "name", "status", "routing_stage_snapshot", "routing_state_authoritative", "authority", "storage"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_\\-]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "alias": {"type": "string"},
+    "status": {"type": "string", "enum": ["active", "paused", "completed", "archived"]},
+    "routing_stage_snapshot": {"type": "string", "minLength": 1},
+    "routing_state_authoritative": {"type": "boolean"},
+    "routing_state_note": {"type": "string"},
+    "authority": {
+      "type": "object",
+      "required": ["obsidian", "code"],
+      "properties": {
+        "obsidian": {"type": "object"},
+        "code": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "storage": {
+      "type": "object",
+      "required": ["artifacts", "communication"],
+      "properties": {
+        "artifacts": {"type": "object"},
+        "communication": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "research_os": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

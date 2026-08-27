@@ -1,0 +1,18 @@
+{
+  "template_role": "minimal-provenance-sidecar",
+  "authoritative_system": "Obsidian analysis-run plus Research OS execution record",
+  "run_id": "RUN-YYYYMMDD-001",
+  "project_id": "DEMO_PROJECT",
+  "created_at": "YYYY-MM-DDTHH:MM:SS+08:00",
+  "inputs": [],
+  "outputs": [],
+  "analysis_script": null,
+  "parameters": {},
+  "artifacts": [],
+  "review_state": "ai-draft",
+  "provenance_status": "unverified",
+  "notes": [
+    "Keep this sidecar small and human-readable.",
+    "Hashes are optional and are not required by this baseline schema."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "research-os/run_manifest.schema.json",
+  "title": "Research OS run manifest",
+  "type": "object",
+  "required": ["manifest_version", "run_id", "project_id", "timestamp", "status", "inputs", "outputs"],
+  "properties": {
+    "manifest_version": {"type": "string"},
+    "run_id": {"type": "string", "pattern": "^RUN-[A-Za-z0-9][A-Za-z0-9_-]+$"},
+    "project_id": {"type": "string"},
+    "timestamp": {"type": "string"},
+    "status": {"type": "string", "enum": ["planned", "running", "success", "failed", "blocked"]},
+    "git_baseline_commit": {"type": ["string", "null"]},
+    "git_current_head": {"type": ["string", "null"]},
+    "script": {"type": ["string", "null"]},
+    "config": {"type": ["string", "null"]},
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "role": {"type": "string"},
+          "kind": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"},
+          "role": {"type": "string"},
+          "kind": {"type": "string"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "environment": {"type": "object", "additionalProperties": true},
+    "parameters": {"type": "object", "additionalProperties": true},
+    "checksums": {
+      "type": "object",
+      "description": "Optional. Populate only for an explicit freeze or verification request; not computed by default.",
+      "additionalProperties": {"type": "string"}
+    },
+    "nas_artifact_root": {"type": ["string", "null"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

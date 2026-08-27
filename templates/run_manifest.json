@@ -1,0 +1,27 @@
+{
+  "template_role": "machine-sidecar",
+  "authoritative_system": "Obsidian analysis-run card",
+  "manifest_version": "0.1",
+  "run_id": "RUN-YYYYMMDD-001",
+  "project_id": "DEMO_PROJECT",
+  "timestamp": "YYYY-MM-DDTHH:MM:SS+08:00",
+  "status": "planned",
+  "git_baseline_commit": null,
+  "git_current_head": null,
+  "script": null,
+  "config": null,
+  "inputs": [],
+  "outputs": [],
+  "environment": {
+    "host": null,
+    "python": null,
+    "packages": {},
+    "seed": null
+  },
+  "parameters": {},
+  "nas_artifact_root": null,
+  "notes": [
+    "Provenance only; large outputs stay outside Git.",
+    "Checksums are optional and are not computed by default."
+  ]
+}
